@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>말티폼 공원 놀이</title>
+<style>
+:root{--ink:#34474B;--sub:#567074;--panel:rgba(248,251,250,.9);--line:#CBDADB;--coral:#D9583F}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#CBDADB;color:var(--ink);font:14px/1.4 'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+#stage{position:fixed;inset:0;display:grid;place-items:center}canvas{display:block;touch-action:none;cursor:grab;outline:none}canvas:active{cursor:grabbing}
+.ui{position:fixed;background:var(--panel);border-radius:14px;transition:opacity .2s}
+.off .ui{opacity:0;pointer-events:none;visibility:hidden}
+#cam{top:16px;right:16px;width:264px;padding:14px 16px 16px;max-height:calc(100vh - 110px);overflow:auto}
+h2{font-size:15px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+button{font:inherit;color:inherit;border:0;border-radius:9px;background:#DCE7E7;padding:7px 6px;cursor:pointer;white-space:nowrap}
+button:hover{background:#CBDADB}button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+label.s{display:grid;grid-template-columns:70px 1fr 48px;align-items:center;gap:8px;height:30px}
+label.s output{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
+label.c{display:flex;align-items:center;gap:8px;height:30px;cursor:pointer}
+input{accent-color:var(--coral)}input[type=range]{width:100%;min-width:0;margin:0}input[type=checkbox]{width:16px;height:16px;margin:0}
+.rec{width:100%;margin-top:10px;padding:10px;background:var(--coral);color:#fff;font-weight:700}.rec:hover{background:#BF4730}
+#msg{margin:8px 0 0;color:var(--sub);font-size:13px}#msg:empty{display:none}
+#bar{left:16px;right:296px;bottom:16px;padding:10px 14px;display:flex;align-items:center;gap:12px}
+#play{min-width:76px;background:var(--ink);color:#fff}#tl{flex:1;min-width:0}
+#names{position:relative;height:20px;font-size:12px;color:var(--sub)}#names span{position:absolute;max-width:none;white-space:nowrap;cursor:pointer}#names .on{color:var(--coral);font-weight:700}
+#time{font-variant-numeric:tabular-nums;color:var(--sub);min-width:84px;text-align:right}
+#hint{left:16px;top:16px;padding:8px 14px;color:var(--sub);font-size:13px}
+#recdot{position:fixed;top:16px;left:16px;background:var(--coral);color:#fff;font-weight:700;border-radius:9px;padding:7px 12px;display:none}.recording #recdot{display:block}
+#toggle{display:none}
+@media(max-width:1250px){#names span:not(.on){display:none}}
+@media(max-width:760px){#hint{display:none}#bar{right:16px;flex-wrap:wrap;gap:8px}#names,#time{display:none}#cam{top:60px;max-height:52vh;display:none}#cam.open{display:block}#toggle{display:block;position:fixed;top:14px;right:16px;padding:9px 14px;background:var(--panel)}.off #toggle{display:none}}
+</style></head><body>
+<div id="stage"></div>
+<div id="hint" class="ui">드래그: 회전 · 휠: 거리 · 오른쪽 드래그: 화면 이동 · 스페이스: 재생/정지 · H: 패널 숨기기</div>
+<div id="recdot">녹화 중 <span id="rect"></span> · Esc로 취소</div>
+<button id="toggle" class="ui">카메라</button>
+<section id="cam" class="ui" aria-label="카메라 조정"><h2>카메라</h2><div class="grid" id="presets"></div><div id="sliders"></div>
+<label class="c"><input type="checkbox" id="auto" checked>자동으로 돌기 (오르비트)</label>
+<label class="c"><input type="checkbox" id="group" checked>보호자와 함께 담기</label>
+<label class="c"><input type="checkbox" id="lock">강아지 방향에 맞춰 따라가기</label>
+<button id="rec" class="rec">영상으로 저장 (24초, 1080p)</button><p id="msg" role="status"></p></section>
+<div id="bar" class="ui"><button id="play">정지</button><div id="tl"><div id="names"></div><input type="range" id="seek" min="0" max="24" step="0.01" value="0" aria-label="재생 위치"></div><button id="speed" title="재생 속도">1배속</button><span id="time"></span></div>
+<!--APP-->
+</body></html>
